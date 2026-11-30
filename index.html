@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SAMUELSITO_STORE</title>
+<style>
+  body {
+    margin: 0;
+    background-color: #000;
+    color: #eee;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.4;
+  }
+  header {
+    background-color: #111;
+    padding: 1rem 1rem 0.5rem;
+    text-align: center;
+    border-bottom: 2px solid #444;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: #0ff; /* aqua */
+  }
+  main {
+    max-width: 1100px;
+    margin: 1rem auto 3rem;
+    padding: 0 1rem;
+  }
+  .productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 1rem;
+  }
+  .producto {
+    background-color: #111;
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 0 8px #0ff44a44 inset;
+    transition: box-shadow 0.3s ease;
+  }
+  .producto:hover {
+    box-shadow: 0 0 15px #0ff;
+  }
+  .producto img {
+    width: 100%;
+    max-height: 140px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+  }
+  .producto h3 {
+    margin: 0 0 0.5rem;
+    color: #0ff;
+    font-weight: 700;
+  }
+  .precio {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #afa;
+  }
+  .btn-pago {
+    background-color: #0ff;
+    color: #000;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    user-select: none;
+    transition: background-color 0.2s ease;
+  }
+  .btn-pago:hover {
+    background-color: #0bb;
+  }
+
+  section.transferencia {
+    max-width: 650px;
+    margin: 3rem auto;
+    background-color: #111;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 0 12px #0ff4444;
+  }
+  section.transferencia h2 {
+    color: #0ff;
+    margin-top: 0;
+    text-align: center;
+  }
+  section.transferencia p {
+    font-size: 1rem;
+    margin: 0.5rem 0;
+    line-height: 1.5;
+    color: #eee;
+  }
+  section.transferencia strong {
+    color: #afa;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1rem;
+    color: #666;
+    font-size: 0.9rem;
+    border-top: 1px solid #222;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>SAMUELSITO_STORE</h1>
+  <p>Compra códigos de activación al mejor precio</p>
+</header>
+<main>
+  <div class="productos" id="productos">
+    <!-- Productos se insertan vía JS -->
+  </div>
+
+  <section class="transferencia">
+    <h2>Pago por Transferencia Bancaria</h2>
+    <p><strong>Nombre:</strong> Samuel Alexis Cofré Marín</p>
+    <p><strong>RUT:</strong> 15723241K</p>
+    <p><strong>Banco:</strong> Mercado Pago</p>
+    <p><strong>Tipo de cuenta:</strong> Cuenta Vista</p>
+    <p><strong>Número de cuenta:</strong> 1022072819</p>
+    <p><strong>Email para contacto:</strong> papitosupremocayosama@gmail.com</p>
+    <p>Después de realizar la transferencia, por favor comunícate conmigo para confirmar tu compra.</p>
+  </section>
+</main>
+<footer>
+  &copy; 2026 SAMUELSITO_STORE | Contacto: +56991002714
+  papitosupremocayosama@gmail.com
+</footer>
+
+<script>
+  // Cambia las URLs de las imágenes aquí con tus links Imgur
+  const imgUrls = {
+    gta: "https://i.imgur.com/WLNnjud.jpeg",        // Pon aquí imagen GTA VI
+    googleplay: "https://i.imgur.com/WOf23Q5.jpeg", // Imagen Google Play
+    paypal: "https://i.imgur.com/To5SWcW.png",     // Imagen PayPal
+    binance: "https://i.imgur.com/C5vhnIg.png"     // Imagen Binance
+  };
+
+  // Datos de productos: nombre, precio final, link MP, categoría para imagen
+  const productos = [
+    {id:1,  nombre:"GTA VI XBOX", precio:"$35", link:"https://mpago.la/21rrZu1", cat:"gta"},
+    {id:2,  nombre:"GTA VI PS5", precio:"$35", link:"https://mpago.la/21rrZu1", cat:"gta"},
+    {id:3,  nombre:"GOOGLE PLAY TARJETA $40 USD REGION GLOBAL", precio:"$20", link:"https://mpago.la/2kMgDmh", cat:"googleplay"},
+    {id:4,  nombre:"GOOGLE PLAY TARJETA $60 USD REGION GLOBAL", precio:"$30", link:"https://mpago.la/1FiLBB7", cat:"googleplay"},
+    {id:5,  nombre:"GOOGLE PLAY TARJETA $80 USD REGION GLOBAL", precio:"$40", link:"https://mpago.la/1MvctHt", cat:"googleplay"},
+    {id:6,  nombre:"GOOGLE PLAY TARJETA $100 USD REGION GLOBAL", precio:"$50", link:"https://mpago.la/2Y7ngPv", cat:"googleplay"},
+    {id:7,  nombre:"GOOGLE PLAY TARJETA $120 USD REGION GLOBAL", precio:"$60", link:"https://mpago.la/2XkJExX", cat:"googleplay"},
+    {id:8,  nombre:"GOOGLE PLAY TARJETA $140 USD REGION GLOBAL", precio:"$70", link:"https://mpago.la/21TEgFV", cat:"googleplay"},
+    {id:9,  nombre:"GOOGLE PLAY TARJETA $160 USD REGION GLOBAL", precio:"$80", link:"https://mpago.la/2ACWL81", cat:"googleplay"},
+    {id:10, nombre:"PAYPAL TARJETA $40 USD REGION GLOBAL", precio:"$20", link:"https://mpago.la/2kMgDmh", cat:"paypal"},
+    {id:11, nombre:"PAYPAL TARJETA $60 USD REGION GLOBAL", precio:"$30", link:"https://mpago.la/1FiLBB7", cat:"paypal"},
+    {id:12, nombre:"PAYPAL TARJETA $80 USD REGION GLOBAL", precio:"$40", link:"https://mpago.la/1MvctHt", cat:"paypal"},
+    {id:13, nombre:"PAYPAL TARJETA $100 USD REGION GLOBAL", precio:"$50", link:"https://mpago.la/2Y7ngPv", cat:"paypal"},
+    {id:14, nombre:"PAYPAL TARJETA $120 USD REGION GLOBAL", precio:"$60", link:"https://mpago.la/2XkJExX", cat:"paypal"},
+    {id:15, nombre:"PAYPAL TARJETA $140 USD REGION GLOBAL", precio:"$70", link:"https://mpago.la/21TEgFV", cat:"paypal"},
+    {id:16, nombre:"PAYPAL TARJETA $160 USD REGION GLOBAL", precio:"$80", link:"https://mpago.la/2ACWL81", cat:"paypal"},
+    {id:17, nombre:"BINANCE KEY $40 USD REGION GLOBAL", precio:"$20", link:"https://mpago.la/2kMgDmh", cat:"binance"},
+    {id:18, nombre:"BINANCE KEY $60 USD REGION GLOBAL", precio:"$30", link:"https://mpago.la/1FiLBB7", cat:"binance"},
+    {id:19, nombre:"BINANCE KEY $80 USD REGION GLOBAL", precio:"$40", link:"https://mpago.la/1MvctHt", cat:"binance"},
+    {id:20, nombre:"BINANCE KEY $100 USD REGION GLOBAL", precio:"$50", link:"https://mpago.la/2Y7ngPv", cat:"binance"},
+    {id:21, nombre:"BINANCE KEY $120 USD REGION GLOBAL", precio:"$60", link:"https://mpago.la/2XkJExX", cat:"binance"},
+    {id:22, nombre:"BINANCE KEY $140 USD REGION GLOBAL", precio:"$70", link:"https://mpago.la/21TEgFV", cat:"binance"},
+    {id:23, nombre:"BINANCE KEY $160 USD REGION GLOBAL", precio:"$80", link:"https://mpago.la/2ACWL81", cat:"binance"},
+  ];
+
+  const contenedor = document.getElementById("productos");
+
+  productos.forEach(prod => {
+    const div = document.createElement("div");
+    div.className = "producto";
+
+    // Imagen según categoría
+    const imgSrc = imgUrls[prod.cat] || "";
+
+    div.innerHTML = `
+      <img src="${imgSrc}" alt="${prod.cat}"/>
+      <h3>${prod.id}. ${prod.nombre}</h3>
+      <p class="precio">${prod.precio}</p>
+      <a class="btn-pago" href="${prod.link}" target="_blank" rel="noopener noreferrer">Comprar con Mercado Pago</a>
+    `;
+    contenedor.appendChild(div);
+  });
+</script>
+</body>
+</html>
